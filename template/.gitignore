@@ -1,0 +1,5 @@
+# Kommentera varje rad som inte är självklar. Agenten läser filen.
+.env
+.DS_Store
+Thumbs.db
+# <lokal testdata som aldrig får checkas in, med motivering>

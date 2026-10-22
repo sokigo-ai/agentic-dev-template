@@ -1,0 +1,5 @@
+# Skript som körs på Linux (t.ex. infra/deploy/runner/ på labb-VM:en) måste ha LF även i en
+# Windows-checkout med core.autocrlf.
+*.sh text eol=lf
+*.service text eol=lf
+*.timer text eol=lf

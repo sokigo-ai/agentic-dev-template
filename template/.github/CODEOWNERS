@@ -1,0 +1,5 @@
+# Filer som kräver en namngiven granskare. Reglerna som styr agenten ägs av en person.
+/CLAUDE.md            @<github-användare>
+/.claude/             @<github-användare>
+/docs/adr/            @<github-användare>
+/.github/workflows/   @<github-användare>

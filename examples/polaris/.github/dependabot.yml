@@ -1,0 +1,58 @@
+# Bumpar av pinnade images och actions i egna PR:er (SOK-203; ADR 0009 kräver det för
+# LiteLLM). Varje PR bygger imagen i CI. Dependabot uppdaterar både tagg och digest när
+# båda står i FROM-raden.
+#
+# Avgränsning (första körningen 2026-09-24 föreslog Python 3.14 och Postgres 18):
+# - python: bara digest och patch. Major och minor är ett beslut (requires-python och
+#   .python-version säger 3.12), inte en bump.
+# - postgres: bara minor och patch inom major 16. Ett major-byte är en migrering.
+# - litellm: bara patch. Minor och major bumpas för hand enligt ADR 0009 med
+#   cosign-verifiering och korpusmätning (SOK-214), och lab.yaml pinnar samma version.
+# - GitHub Actions: en samlad PR i stället för en per action.
+version: 2
+updates:
+  - package-ecosystem: docker
+    directories:
+      - /services/documents
+      - /services/gateway
+      - /tools/testbench
+      - /infra/presidio
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      base-images:
+        patterns: ["python", "ghcr.io/astral-sh/uv"]
+    ignore:
+      - dependency-name: python
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+    commit-message:
+      prefix: "Bump"
+  - package-ecosystem: docker-compose
+    directory: /infra/compose
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    ignore:
+      - dependency-name: postgres
+        update-types: ["version-update:semver-major"]
+      - dependency-name: berriai/litellm
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+    commit-message:
+      prefix: "Bump"
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "Bump"

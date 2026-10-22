@@ -1,0 +1,56 @@
+# Pipeline för <komponent>. Kör samma kontroller som rot-CLAUDE.md kräver före PR:
+# lint, format, test och bygge. Byt ut stegen mot repots egna kommandon.
+#
+# Ett repo med en app: ta bort path-filtren. Ett monorepo: en pipeline per komponent,
+# eller en pipeline med en stage per komponent och path-villkor.
+#
+# Sätt en branch policy på main som kräver PR, godkännande och grön pipeline.
+# Det ersätter GitHubs CODEOWNERS och "ingen egen merge".
+
+trigger:
+  branches:
+    include: [main]
+  paths:
+    include:
+      - <komponent>/*
+      - azure-pipelines.yml
+
+pr:
+  branches:
+    include: [main]
+  paths:
+    include:
+      - <komponent>/*
+      - azure-pipelines.yml
+
+pool:
+  vmImage: ubuntu-latest
+
+stages:
+  - stage: test
+    displayName: lint + test
+    jobs:
+      - job: test
+        steps:
+          - script: <installkommando>
+            displayName: Install
+            workingDirectory: <komponent>
+          - script: <lintkommando>
+            displayName: Lint
+            workingDirectory: <komponent>
+          - script: <formatkommando>
+            displayName: Format check
+            workingDirectory: <komponent>
+          - script: <testkommando>
+            displayName: Test
+            workingDirectory: <komponent>
+
+  - stage: build
+    displayName: build
+    dependsOn: test
+    jobs:
+      - job: build
+        steps:
+          - script: <byggkommando>
+            displayName: Build
+            workingDirectory: <komponent>

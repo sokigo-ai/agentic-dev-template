@@ -1,0 +1,52 @@
+# CI för <komponent>. En workflow per komponent med path-filter, så att en ändring i en
+# komponent inte bygger alla. Kör samma kontroller som rot-CLAUDE.md kräver före PR:
+# lint, format, test och bygge. Byt ut stegen mot repots egna kommandon.
+#
+# Se examples/polaris/.github/workflows/documents.yml för en ifylld version med uv,
+# ruff, pytest, kontraktsdiff och docker build med push till GHCR på main.
+name: <komponent>
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "<komponent>/**"
+      - ".github/workflows/<komponent>.yml"
+  pull_request:
+    paths:
+      - "<komponent>/**"
+      - ".github/workflows/<komponent>.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: <komponent>-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    working-directory: <komponent>
+
+jobs:
+  test:
+    name: lint + test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install
+        run: <installkommando>
+      - name: Lint
+        run: <lintkommando>
+      - name: Format check
+        run: <formatkommando>
+      - name: Test
+        run: <testkommando>
+
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build
+        run: <byggkommando>
