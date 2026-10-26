@@ -58,6 +58,31 @@ efter merge                 uppdatera skillen om receptet kördes skarpt
 | PRD | Människan | Före en ny komponent. Öppna frågor uppdateras löpande |
 | Friktionslogg | Agenten och människan | Direkt när något skaver |
 | PR-mall | Människan | När en regel i `CLAUDE.md` ändras |
+| `ARCHITECTURE.md` | Agenten skriver utkast, människan granskar | Per release |
+| `docs/cra.md` | Människan | En gång, och när produktfamilj eller länkar ändras |
+| `docs/sarbarhetshantering.md` | Människan | När processen eller verktygen ändras |
+| `docs/release.md` | Människan | Per release, som checklista |
+
+## Flödet för en release
+
+CRA-filerna följer releasen, inte PR:en.
+
+```
+docs/release.md             checklistan före taggen: arkitektur, sårbarhetsfil, release notes
+        │
+        ▼
+tagg                        CI-jobbet release: SBOM, beroendeskanning, testrapport
+        │                   läggs bredvid artefakten. Repot är inte arkivet
+        ▼
+produktägaren               får länken till taggen, samlar produktfamiljens dokumentation
+        │
+        ▼
+nattlig repokontroll        ser att docs/cra.md och ARCHITECTURE.md finns och är ifyllda
+```
+
+Agenten skriver utkastet till `ARCHITECTURE.md` ur kod och konfiguration. En namngiven
+person granskar och skriver sitt namn i ursprungsblocket. Utan granskning är filen ett
+utkast, och det ska synas.
 
 ## Hur ett repo kommer igång
 

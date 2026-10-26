@@ -22,6 +22,8 @@ ersätt innehållet med en länk och en sammanfattning på tio rader.
 
 ## 4. Målarkitektur
 
+<!-- Målbilden. Nuläget står i ARCHITECTURE.md på rot och uppdateras per release. -->
+
 <Diagram eller lista. Lager, komponenter, vad som anropar vad.>
 
 ## 5. Byggordning

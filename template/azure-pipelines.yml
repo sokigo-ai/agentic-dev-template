@@ -10,6 +10,9 @@
 trigger:
   branches:
     include: [main]
+  # Monorepo: tagga per komponent, "<komponent>-v*". Path-filtren gäller inte taggar.
+  tags:
+    include: ["v*"]
   paths:
     include:
       - <komponent>/*
@@ -54,3 +57,36 @@ stages:
           - script: <byggkommando>
             displayName: Build
             workingDirectory: <komponent>
+
+  # CRA-underlag per release (docs/cra.md). Körs bara på tagg. SBOM i CycloneDX,
+  # beroendeskanning och testrapport publiceras som pipeline-artefakt. Sätt retention
+  # på taggbyggen till permanent, eller kopiera till ett Artifacts-feed. Lagkravet är
+  # tio år. Verktyg per stack: docs/anpassa-per-produkttyp.md.
+  - stage: release
+    displayName: sbom + testrapport
+    dependsOn: build
+    condition: and(succeeded(), startsWith(variables['Build.SourceBranch'], 'refs/tags/'))
+    jobs:
+      - job: release
+        steps:
+          - script: <installkommando>
+            displayName: Install
+            workingDirectory: <komponent>
+          - script: <sbomkommando, skriver sbom.cdx.json>
+            displayName: SBOM
+            workingDirectory: <komponent>
+          - script: <skanningskommando, läser sbom.cdx.json, skriver scan.json>
+            displayName: Dependency scan
+            workingDirectory: <komponent>
+          - script: <testkommando med rapport, skriver testrapport.xml>
+            displayName: Test report
+            workingDirectory: <komponent>
+          - script: cp sbom.cdx.json scan.json testrapport.xml $(Build.ArtifactStagingDirectory)/
+            displayName: Collect
+            workingDirectory: <komponent>
+          - task: PublishPipelineArtifact@1
+            displayName: Publish CRA artifacts
+            inputs:
+              targetPath: $(Build.ArtifactStagingDirectory)
+              artifact: cra-$(Build.SourceBranchName)
+              publishLocation: pipeline

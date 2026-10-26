@@ -16,8 +16,18 @@ Sökvägarna speglar Polaris-repot.
 | `.github/pull_request_template.md` | `template/.github/pull_request_template.md` | Sex block, varje kryssruta speglar en regel |
 | `.github/workflows/documents.yml` | `template/.github/workflows/komponent.yml` | uv, ruff, pytest, kontraktsdiff, docker build och push |
 | `.github/CODEOWNERS` | `template/.github/CODEOWNERS` | Polaris skyddar bara granskningsfilerna |
-| `.github/dependabot.yml` | ingen | Ingår inte i mallen. Kommentaren i filen visar hur avgränsningar motiveras |
+| `.github/dependabot.yml` | `template/.github/dependabot.yml` | Kommentaren i filen visar hur avgränsningar motiveras |
 | `root-README.md` | `template/README.md` | Polaris rot-README. Kom igång för människor |
+
+Tre filer är undantag från "kopierade oförändrade". De skrevs 2026-10-26 för mallen,
+ur `CLAUDE.md` och `dependabot.yml` ovan, och finns inte i Polaris-repot ännu. Rader
+med FYLLS I kräver läsning av Polaris-koden eller ett beslut.
+
+| Fil här | Motsvarar i mallen | Kommentar |
+|---|---|---|
+| `ARCHITECTURE.md` | `template/ARCHITECTURE.md` | Utkast med ursprungsblock som säger "Granskad: nej" |
+| `docs/cra.md` | `template/docs/cra.md` | Polaris ingår inte i omgång 1 av CRA, så produktfamiljen är öppen |
+| `docs/sarbarhetshantering.md` | `template/docs/sarbarhetshantering.md` | Avgränsningarna från `dependabot.yml` som regler för agenten |
 
 Filerna innehåller interna namn på servrar, kunder och ärenden. De är exempel, inte
 dokumentation av Polaris. Sanningen finns i Polaris-repot.

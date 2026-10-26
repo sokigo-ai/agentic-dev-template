@@ -28,3 +28,4 @@
 
 - [ ] Inga hemligheter, `.env` eller <lokal testdata> i diffen
 - [ ] <Inget känsligt innehåll i loggar eller felmeddelanden>
+- [ ] Nytt beroende är motiverat i PR:en och utan känd sårbarhet (`docs/sarbarhetshantering.md`), eller inget nytt beroende
