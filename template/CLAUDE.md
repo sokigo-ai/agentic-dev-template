@@ -9,6 +9,7 @@ på en ADR, ett datum eller ett beslut. Stryk avsnitt som inte gäller. Håll fi
 Detta är repot för **<Produktnamn>**, <en mening om vad det är>.
 
 Läs `docs/losningsforslag.md` för helhetsbilden och `docs/adr/` för beslut som redan är tagna.
+`ARCHITECTURE.md` beskriver nuläget och uppdateras per release.
 Utmana inte tagna beslut i kod – föreslå en ny ADR om något behöver ändras.
 
 ## Repostruktur
@@ -16,7 +17,7 @@ Utmana inte tagna beslut i kod – föreslå en ny ADR om något behöver ändra
 <!-- Ett repo med en app: slå ihop komponent/CLAUDE.md med den här filen. -->
 
 ```
-docs/              lösningsförslag, ADR:er, PRD:er, friktionslogg
+docs/              lösningsförslag, ADR:er, PRD:er, friktionslogg, CRA-filer
 <komponent>/       <vad som ligger här>, egen CLAUDE.md
 <komponent>/       <vad som ligger här>
 infra/             <lokal körning, deploy>
@@ -46,6 +47,8 @@ infra/             <lokal körning, deploy>
 - <Var logiken ligger och var den inte ligger>.
 - Skriv testet före implementationen när en ny <enhet> läggs till.
 - Commits på engelska, imperativ form: `Add rotate endpoint`.
+- En känd sårbarhet i ett beroende hanteras enligt `docs/sarbarhetshantering.md` före
+  annat arbete i komponenten.
 
 ## Arbetsflöde i git
 

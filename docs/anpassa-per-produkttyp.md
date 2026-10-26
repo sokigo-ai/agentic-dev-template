@@ -66,6 +66,21 @@ Närmast Polaris. Mallen fungerar som den är.
 | Uppmätt | Körtid och datavolym. Behåll avsnittet, det är ofta hela poängen |
 | Test före kod | Test mot ett litet syntetiskt dataset. Riktig data checkas aldrig in, som Polaris korpus |
 
+## SBOM och skanning per stack
+
+Pipelinens jobb `release` har platshållare. Byt mot stackens verktyg. Alla skriver CycloneDX.
+
+| Stack | SBOM | Skanning |
+|---|---|---|
+| Python | `cyclonedx-py environment` eller `cyclonedx-py requirements` | `osv-scanner` eller `grype` på SBOM-filen |
+| .NET | `dotnet CycloneDX <sln>` | `dotnet list package --vulnerable` eller `grype` |
+| Node | `cyclonedx-npm` | `npm audit` eller `osv-scanner` |
+| Containerimage | `syft <image> -o cyclonedx-json` | `grype <image>` eller `trivy image` |
+
+Ett repo som bygger en image: ta imagen, inte källkoden. Det är den som levereras.
+Dependabot på GitHub och Advanced Security på Azure DevOps ger skanning per PR utöver
+detta. Testrapporten är pipelinens eget testresultat i JUnit-format.
+
 ## Azure DevOps i stället för GitHub
 
 Majoriteten av Sokigos produkter ligger i Azure DevOps. Mallen har båda varianterna.

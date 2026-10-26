@@ -1,7 +1,7 @@
 # <Produktnamn>
 
-<En mening om vad repot är.> Se `docs/losningsforslag.md` för arkitektur och
-`docs/prd/` för respektive komponent.
+<En mening om vad repot är.> Se `ARCHITECTURE.md` för nuläget, `docs/losningsforslag.md`
+för målbilden och `docs/prd/` för respektive komponent.
 
 ## Kom igång
 
@@ -13,7 +13,8 @@
 
 | Mapp | Innehåll |
 |---|---|
-| `docs/` | lösningsförslag, ADR:er, PRD:er, friktionslogg |
+| `ARCHITECTURE.md` | nuläget, repots bidrag till CRA:s tekniska dokumentation |
+| `docs/` | lösningsförslag, ADR:er, PRD:er, friktionslogg, CRA-filer (`cra.md`, `sarbarhetshantering.md`, `release.md`) |
 | `<komponent>/` | <vad> |
 | `.github/` | CI-workflow per komponent och PR-mall |
 

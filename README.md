@@ -20,8 +20,8 @@ Börja med nivå 1. Gå vidare när nivån används varje vecka.
 
 | Nivå | Filer | Ger |
 |---|---|---|
-| 1 | `CLAUDE.md` på rot, `docs/friktionslogg.md`, PR-mall | Agenten vet reglerna. Teamet ser vad som skaver |
-| 2 | `docs/adr/`, komponent-`CLAUDE.md`, pipeline | Beslut blir bindande. Samma kontroll i regel, PR och CI |
+| 1 | `CLAUDE.md` på rot, `docs/friktionslogg.md`, PR-mall, `docs/cra.md`, `ARCHITECTURE.md` | Agenten vet reglerna. Teamet ser vad som skaver. Repot säger vilken produktfamilj det tillhör |
+| 2 | `docs/adr/`, komponent-`CLAUDE.md`, pipeline med SBOM och testrapport vid tagg | Beslut blir bindande. Samma kontroll i regel, PR och CI. CRA-underlaget kommer ur bygget |
 | 3 | `.claude/skills/`, `docs/prd/`, `docs/losningsforslag.md` | Återkommande uppgifter får recept. Krav läses före bygge |
 
 Ett befintligt repo med legacy stannar på nivå 1 första månaden.
@@ -47,6 +47,23 @@ Skriv första skillen i `.claude/skills/` när samma uppgift har gjorts en gång
 - **Skillar skrivs efter arbetet.** Det som inte gjorts står under "FYLLS I".
 - **Friktion loggas med datum.** Loggen är råvaran till nästa version av regler och recept.
 - **Samma kontroll på tre ställen.** `CLAUDE.md` säger det, PR-mallen frågar om det, CI kör det.
+
+## CRA
+
+CRA-dokumentationen görs per produktfamilj och ägs av produktägaren. Repot levererar
+det repot vet och pekar på resten (beslut 2026-10-26).
+
+| Fil | Vad | Vem |
+|---|---|---|
+| `docs/cra.md` | Produktfamilj, kontaktpunkt, länkar till det som ligger utanför repot | Människan, en gång |
+| `ARCHITECTURE.md` | Nuläget: komponenter, gränssnitt, dataflöden, externa tjänster | Agenten skriver utkast, en person granskar per release |
+| `docs/sarbarhetshantering.md` | Hur sårbarheter hanteras i det här repot | Teamet |
+| `docs/release.md` | Definition of done för en release. Kontrollerar att filerna är aktuella | Människan, per release |
+| Pipeline, jobbet `release` | SBOM, beroendeskanning och testrapport vid tagg | CI |
+
+Riskbedömning, supportperiod, standarder, användarinformation och EU-försäkran ligger
+utanför repot. `docs/cra.md` pekar dit. Den nattliga repokontrollen ser att filerna finns,
+inte vad de innehåller.
 
 ## Underhåll
 
