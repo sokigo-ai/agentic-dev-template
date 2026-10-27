@@ -13,6 +13,7 @@ dyker upp – det är den enda texten som avgör om skillen hittas.
 | Skill | Används när |
 |---|---|
 | `exempel-recept` | Mall. Byt namn och fyll i, eller ta bort |
+| `arkitektur-utkast` | `ARCHITECTURE.md` ska skrivas eller uppdateras ur koden, före en release eller för CRA |
 
 ## Underhåll
 
