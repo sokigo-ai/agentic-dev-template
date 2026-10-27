@@ -78,8 +78,8 @@ Pipelinens jobb `release` har platshållare. Byt mot stackens verktyg. Alla skri
 | Containerimage | `syft <image> -o cyclonedx-json` | `grype <image>` eller `trivy image` |
 
 Ett repo som bygger en image: ta imagen, inte källkoden. Det är den som levereras.
-Dependabot på GitHub och Advanced Security på Azure DevOps ger skanning per PR utöver
-detta. Testrapporten är pipelinens eget testresultat i JUnit-format.
+Dependabot öppnar PR:er för uppdateringar varje vecka på båda plattformarna, se tabellen
+nedan. Testrapporten är pipelinens eget testresultat i JUnit-format.
 
 ## Azure DevOps i stället för GitHub
 
@@ -91,6 +91,8 @@ Ta bort den som inte används.
 | `.github/pull_request_template.md` | `.azuredevops/pull_request_template.md` | Samma innehåll. Azure Repos läser filen automatiskt som standardmall |
 | `.github/CODEOWNERS` | Ingen fil | Azure Repos har inget CODEOWNERS. Sätt en branch policy på `main` med "Automatically include reviewers" och sökvägsfilter för `CLAUDE.md`, `.claude/`, `docs/adr/` |
 | `.github/workflows/komponent.yml` | `azure-pipelines.yml` | Samma steg. Path-filter på `trigger` och `pr`. En pipeline per komponent i ett monorepo, eller en pipeline med stages |
+| `.github/dependabot.yml` | `.azuredevops/dependabot.yml` och `azure-pipelines-dependabot.yml` | Samma filformat. GitHub kör Dependabot själv. Azure DevOps kör den som schemalagd pipeline med Dependabot-tillägget från marknadsplatsen |
+| GitHub-release vid tagg | Pipeline-artefakt vid tagg | SBOM och testrapport. På Azure DevOps: sätt retention på taggbyggen till permanent, eller kopiera till ett Artifacts-feed |
 | "In i `main` via pull request" | Samma | Branch policy på `main` som kräver PR, godkännande och grön pipeline. Det ersätter CODEOWNERS och "ingen egen merge" |
 
 ## Ett repo med en app

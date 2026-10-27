@@ -1,6 +1,6 @@
 # Öppnar PR:er för beroendeuppdateringar varje vecka. Byt ecosystem och directory till
 # repots. Se examples/polaris/.github/dependabot.yml för hur avgränsningar motiveras.
-# Azure DevOps: motsvarigheten är Advanced Security for Azure DevOps eller Renovate.
+# Azure DevOps: samma fil ligger i .azuredevops/ och körs av azure-pipelines-dependabot.yml.
 version: 2
 updates:
   - package-ecosystem: <pip | npm | nuget | docker>

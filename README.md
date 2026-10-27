@@ -33,7 +33,7 @@ cp -r template/. <ditt-repo>/
 ```
 
 1. Ta bort den granskningsvariant som inte används: `.github/` för GitHub, eller
-   `.azuredevops/` och `azure-pipelines.yml` för Azure DevOps.
+   `.azuredevops/` och `azure-pipelines*.yml` för Azure DevOps.
 2. Läs `docs/anpassa-per-produkttyp.md` och välj produkttyp.
 3. Fyll i `CLAUDE.md` på rot. Stryk det som inte gäller. Skriv inga regler du inte kan motivera.
 4. Skriv första raden i `docs/friktionslogg.md` efter första arbetspasset med agenten.
