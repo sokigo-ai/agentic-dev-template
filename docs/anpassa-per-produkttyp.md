@@ -68,9 +68,9 @@ Närmast Polaris. Mallen fungerar som den är.
 
 ## SBOM och skanning per stack
 
-CRA-pipelinen (`azure-pipelines-cra.yml` eller `.github/workflows/cra.yml`) har
-platshållare. Den är en egen pipeline som bara körs på tagg, så att CI på PR och main
-är orörd och en release inte beror på att CI-pipelinen ändras. Byt mot stackens verktyg. Alla skriver CycloneDX.
+CRA-pipelinen (`azure-pipelines-cra.yml` eller `.github/workflows/cra.yml`) är en egen
+pipeline som bara körs på tagg. CI på PR och main är orörd. Stegen har platshållare.
+Byt mot stackens verktyg. Alla skriver CycloneDX.
 
 | Stack | SBOM | Skanning |
 |---|---|---|
@@ -83,7 +83,7 @@ Ett repo som bygger en image: ta imagen, inte källkoden. Det är den som levere
 Testrapporten är pipelinens eget testresultat i JUnit-format.
 
 Aikido är standard för sårbarhetsskanning hos Sokigo. Är repot kopplat dit, stryk
-skanningssteget i taggbygget. Dependabot är valfritt och öppnar PR:er med bumpen. Den
+skanningssteget i CRA-pipelinen. Dependabot är valfritt och öppnar PR:er med bumpen. Den
 passar repon utanför Aikido, eller repon där rapporterna inte leder till bumpar.
 
 Lärdomar från testet på Polaris i Azure DevOps 2026-10-27:
@@ -110,7 +110,7 @@ Lärdomar från testet på Polaris i Azure DevOps 2026-10-27:
   startade ingen körning på taggen `documents-v0.0.4-test`, utan felmeddelande.
 - En manuell Run på en branch i CRA-pipelinen faller på publiceringen, för branchnamnet
   är ingen semver-version. Det är väntat. Kör den bara via tagg.
-- Samma version kan inte publiceras två gånger. En omkörning av taggbygget faller på
+- Samma version kan inte publiceras två gånger. En omkörning av taggkörningen faller på
   publiceringen. Tagga om med ny version i stället.
 
 ## Azure DevOps i stället för GitHub
