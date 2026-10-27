@@ -1,3 +1,4 @@
+# Valfritt, se kommentaren i .azuredevops/dependabot.yml.
 # Kör Dependabot varje måndag och öppnar PR:er enligt .azuredevops/dependabot.yml.
 # Kräver tillägget "Dependabot" (Tingle Software) från marknadsplatsen, och att
 # Build Service har "Contribute" och "Contribute to pull requests" på repot.

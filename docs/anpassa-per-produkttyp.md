@@ -78,8 +78,21 @@ Pipelinens jobb `release` har platshållare. Byt mot stackens verktyg. Alla skri
 | Containerimage | `syft <image> -o cyclonedx-json` | `grype <image>` eller `trivy image` |
 
 Ett repo som bygger en image: ta imagen, inte källkoden. Det är den som levereras.
-Dependabot öppnar PR:er för uppdateringar varje vecka på båda plattformarna, se tabellen
-nedan. Testrapporten är pipelinens eget testresultat i JUnit-format.
+Testrapporten är pipelinens eget testresultat i JUnit-format.
+
+Aikido är standard för sårbarhetsskanning hos Sokigo. Är repot kopplat dit, stryk
+skanningssteget i taggbygget. Dependabot är valfritt och öppnar PR:er med bumpen. Den
+passar repon utanför Aikido, eller repon där rapporterna inte leder till bumpar.
+
+Lärdomar från testet på Polaris i Azure DevOps 2026-10-27:
+
+- Ett monorepo bygger imagen från rot: `docker build -f <komponent>/Dockerfile .`,
+  inte från komponentens mapp. Dockerfilen kopierar med sökvägar från rot.
+- Installationsskripten för syft och grype behöver `sudo` på de hostade agenterna.
+- Syft lade 3290 filposter bredvid 187 bibliotek i SBOM:en. Det är brus för CRA-syftet.
+  Inställningen för att utelämna dem är inte testad.
+- Projektets retention gallrade taggbygget efter tre körningar. "Retain" per körning är
+  manuellt. En automatisk lösning behöver Build Service-rättigheter och är inte byggd.
 
 ## Azure DevOps i stället för GitHub
 
@@ -91,7 +104,7 @@ Ta bort den som inte används.
 | `.github/pull_request_template.md` | `.azuredevops/pull_request_template.md` | Samma innehåll. Azure Repos läser filen automatiskt som standardmall |
 | `.github/CODEOWNERS` | Ingen fil | Azure Repos har inget CODEOWNERS. Sätt en branch policy på `main` med "Automatically include reviewers" och sökvägsfilter för `CLAUDE.md`, `.claude/`, `docs/adr/` |
 | `.github/workflows/komponent.yml` | `azure-pipelines.yml` | Samma steg. Path-filter på `trigger` och `pr`. En pipeline per komponent i ett monorepo, eller en pipeline med stages |
-| `.github/dependabot.yml` | `.azuredevops/dependabot.yml` och `azure-pipelines-dependabot.yml` | Samma filformat. GitHub kör Dependabot själv. Azure DevOps kör den som schemalagd pipeline med Dependabot-tillägget från marknadsplatsen |
+| `.github/dependabot.yml` | `.azuredevops/dependabot.yml` och `azure-pipelines-dependabot.yml` | Valfritt, Aikido är standard. Samma filformat. GitHub kör Dependabot själv. Azure DevOps kör den som schemalagd pipeline med Dependabot-tillägget från marknadsplatsen |
 | GitHub-release vid tagg | Pipeline-artefakt vid tagg | SBOM och testrapport. På Azure DevOps: sätt retention på taggbyggen till permanent, eller kopiera till ett Artifacts-feed |
 | "In i `main` via pull request" | Samma | Branch policy på `main` som kräver PR, godkännande och grön pipeline. Det ersätter CODEOWNERS och "ingen egen merge" |
 

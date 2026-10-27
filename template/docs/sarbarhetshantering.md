@@ -8,8 +8,11 @@ Uppdateras när processen eller verktygen ändras. Granskas per release.
 
 ## Hur sårbarheter kommer in
 
-- Beroendeskanning i CI på varje PR: `<skanningskommando>`.
-- <Dependabot eller motsvarande> öppnar PR:er varje vecka.
+- Aikido skannar repot och rapporterar sårbarheter i beroenden. <Roll> läser rapporten
+  <hur ofta> och bumpar. <!-- Standard hos Sokigo. Kontrollera att repot är kopplat. -->
+- Beroendeskanning i taggbygget: `<skanningskommando>`. <!-- Stryk om Aikido täcker repot. -->
+- <!-- Valfritt, för repon utanför Aikido eller när ingen bumpar: --> Dependabot öppnar
+  PR:er varje vecka, se `.github/dependabot.yml` eller `.azuredevops/dependabot.yml`.
 - Rapporter utifrån kommer till <adress>. <Roll> läser dem <hur ofta>.
 - <Roll> bevakar säkerhetsmeddelanden från tjänsterna i `ARCHITECTURE.md` avsnitt 5.
 
