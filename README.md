@@ -59,7 +59,7 @@ det repot vet och pekar på resten (beslut 2026-10-26).
 | `ARCHITECTURE.md` | Nuläget: komponenter, gränssnitt, dataflöden, externa tjänster | Agenten skriver utkast, en person granskar per release |
 | `docs/sarbarhetshantering.md` | Hur sårbarheter hanteras i det här repot | Teamet |
 | `docs/release.md` | Definition of done för en release. Kontrollerar att filerna är aktuella | Människan, per release |
-| Pipeline, jobbet `release` | SBOM, beroendeskanning och testrapport vid tagg | CI |
+| `azure-pipelines-cra.yml` eller `.github/workflows/cra.yml` | SBOM, beroendeskanning och testrapport. Egen pipeline, körs bara på tagg | CI |
 
 Riskbedömning, supportperiod, standarder, användarinformation och EU-försäkran ligger
 utanför repot. `docs/cra.md` pekar dit. Den nattliga repokontrollen ser att filerna finns,

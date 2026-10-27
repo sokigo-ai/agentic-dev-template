@@ -68,7 +68,9 @@ Närmast Polaris. Mallen fungerar som den är.
 
 ## SBOM och skanning per stack
 
-Pipelinens jobb `release` har platshållare. Byt mot stackens verktyg. Alla skriver CycloneDX.
+CRA-pipelinen (`azure-pipelines-cra.yml` eller `.github/workflows/cra.yml`) har
+platshållare. Den är en egen pipeline som bara körs på tagg, så att CI på PR och main
+är orörd och en release inte beror på att CI-pipelinen ändras. Byt mot stackens verktyg. Alla skriver CycloneDX.
 
 | Stack | SBOM | Skanning |
 |---|---|---|
@@ -99,6 +101,11 @@ Lärdomar från testet på Polaris i Azure DevOps 2026-10-27:
   permission to complete this action. You need to have 'Reader'".
 - Paketversionen måste vara semver. Taggen `documents-v0.0.3-test` klipps till
   `0.0.3-test` i ett steg före publiceringen. Prefixet är komponentens namn plus `-v`.
+- CRA-stegen låg först som en stage i CI-pipelinen. De flyttades 2026-10-27 till en
+  egen pipeline som bara körs på tagg, för att CRA-underlaget bara är intressant vid
+  release. Den registreras en gång per repo under Pipelines, New pipeline, Existing
+  Azure Pipelines YAML file, med `azure-pipelines-cra.yml` som sökväg. Körning på tagg
+  i den egna pipelinen är inte verifierad ännu.
 - Samma version kan inte publiceras två gånger. En omkörning av taggbygget faller på
   publiceringen. Tagga om med ny version i stället.
 
@@ -113,7 +120,7 @@ Ta bort den som inte används.
 | `.github/CODEOWNERS` | Ingen fil | Azure Repos har inget CODEOWNERS. Sätt en branch policy på `main` med "Automatically include reviewers" och sökvägsfilter för `CLAUDE.md`, `.claude/`, `docs/adr/` |
 | `.github/workflows/komponent.yml` | `azure-pipelines.yml` | Samma steg. Path-filter på `trigger` och `pr`. En pipeline per komponent i ett monorepo, eller en pipeline med stages |
 | `.github/dependabot.yml` | `.azuredevops/dependabot.yml` och `azure-pipelines-dependabot.yml` | Valfritt, Aikido är standard. Samma filformat. GitHub kör Dependabot själv. Azure DevOps kör den som schemalagd pipeline med Dependabot-tillägget från marknadsplatsen |
-| GitHub-release vid tagg | Universal Package till Artifacts-feed vid tagg | SBOM och testrapport. Båda överlever körningen. Feedet skapas en gång per projekt |
+| `.github/workflows/cra.yml`, GitHub-release vid tagg | `azure-pipelines-cra.yml`, Universal Package till Artifacts-feed vid tagg | Egen pipeline, körs bara på tagg. SBOM och testrapport. Båda överlever körningen. Feedet skapas en gång per projekt. Azure: registrera pipelinen en gång med filen som sökväg |
 | "In i `main` via pull request" | Samma | Branch policy på `main` som kräver PR, godkännande och grön pipeline. Det ersätter CODEOWNERS och "ingen egen merge" |
 
 ## Ett repo med en app
