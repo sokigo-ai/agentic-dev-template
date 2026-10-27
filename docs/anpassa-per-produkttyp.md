@@ -95,7 +95,12 @@ Lärdomar från testet på Polaris i Azure DevOps 2026-10-27:
   manuellt. Därför publiceras filerna som Universal Package till ett Artifacts-feed i
   stället för som pipeline-artefakt. Feeds gallras inte. Feedet skapas en gång per
   projekt, och Build Service måste läggas till som Contributor på feedet. Det sker inte
-  per automatik, testat 2026-10-27.
+  per automatik när feedet skapas via API, testat 2026-10-27. Felet lyder "lacks
+  permission to complete this action. You need to have 'Reader'".
+- Paketversionen måste vara semver. Taggen `documents-v0.0.3-test` klipps till
+  `0.0.3-test` i ett steg före publiceringen. Prefixet är komponentens namn plus `-v`.
+- Samma version kan inte publiceras två gånger. En omkörning av taggbygget faller på
+  publiceringen. Tagga om med ny version i stället.
 
 ## Azure DevOps i stället för GitHub
 
