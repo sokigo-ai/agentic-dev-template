@@ -43,8 +43,18 @@ Hela flödet är kört på en kopia av Polaris i Azure DevOps 2026-10-27. Taggen
 Fällorna från testet står i `docs/anpassa-per-produkttyp.md`. GitHub-varianten är
 skriven men inte körd.
 
+## Tre verktyg för sårbarheter
+
+| Verktyg | Gör | Körs |
+|---|---|---|
+| Grype i CRA-pipelinen | Skannar det som levereras, en gång per release. Resultatet arkiveras | Vid tagg |
+| Aikido | Skannar repot löpande och rapporterar. Sokigos standard | Hela tiden |
+| Dependabot | Öppnar PR:er med uppgraderingar. Valfritt | Varje vecka |
+
+Grype hittar, Aikido bevakar, Dependabot fixar. Pillow-fyndet kom från grype.
+
 ## Öppet
 
-- Aikido är standard för skanning. Polaris är inte kopplat. Dependabot är valfritt.
+- Polaris är inte kopplat till Aikido.
 - Nästa test bör göras på ett Nova-repo i .NET som redan är kopplat till Aikido.
 - Riskbedömningens metod och den nattliga repokontrollen ligger utanför mallen.
