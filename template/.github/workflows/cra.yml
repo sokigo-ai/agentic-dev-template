@@ -4,13 +4,14 @@
 # är tio år. Releasen skapas om den saknas.
 # Verktyg per stack och lärdomar: docs/anpassa-per-produkttyp.md.
 # Monorepo: tagga per komponent, "<komponent>-v*", och bygg imagen från rot med -f.
+# Ett repo med en app: tagga "v*".
 # Installationsskript för verktyg behöver sudo. Skanningssteget stryks om Aikido
 # täcker repot.
 name: cra
 
 on:
   push:
-    tags: ["v*"]
+    tags: ["<komponent>-v*"]
 
 permissions:
   contents: write

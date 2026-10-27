@@ -123,8 +123,8 @@ Ta bort den som inte används.
 | `.github/pull_request_template.md` | `.azuredevops/pull_request_template.md` | Samma innehåll. Azure Repos läser filen automatiskt som standardmall |
 | `.github/CODEOWNERS` | Ingen fil | Azure Repos har inget CODEOWNERS. Sätt en branch policy på `main` med "Automatically include reviewers" och sökvägsfilter för `CLAUDE.md`, `.claude/`, `docs/adr/` |
 | `.github/workflows/komponent.yml` | `azure-pipelines.yml` | Samma steg. Path-filter på `trigger` och `pr`. En pipeline per komponent i ett monorepo, eller en pipeline med stages |
-| `.github/dependabot.yml` | `.azuredevops/dependabot.yml` och `azure-pipelines-dependabot.yml` | Valfritt, Aikido är standard. Samma filformat. GitHub kör Dependabot själv. Azure DevOps kör den som schemalagd pipeline med Dependabot-tillägget från marknadsplatsen |
-| `.github/workflows/cra.yml`, GitHub-release vid tagg | `azure-pipelines-cra.yml`, Universal Package till Artifacts-feed vid tagg | Egen pipeline, körs bara på tagg. SBOM och testrapport. Båda överlever körningen. Feedet skapas en gång per projekt. Azure: registrera pipelinen en gång med filen som sökväg |
+| `.github/dependabot.yml` | `.azuredevops/dependabot.yml` och `azure-pipelines-dependabot.yml` | Valfritt, Aikido är standard. Samma filformat. GitHub kör Dependabot själv. Azure DevOps kör den som schemalagd pipeline med Dependabot-tillägget från marknadsplatsen. Azure-varianten är inte testad |
+| `.github/workflows/cra.yml`, GitHub-release vid tagg | `azure-pipelines-cra.yml`, Universal Package till Artifacts-feed vid tagg | Egen pipeline, körs bara på tagg. SBOM och testrapport. Båda överlever körningen. Feedet skapas en gång per projekt. Azure: registrera pipelinen en gång med filen som sökväg. GitHub-varianten är inte testad |
 | "In i `main` via pull request" | Samma | Branch policy på `main` som kräver PR, godkännande och grön pipeline. Det ersätter CODEOWNERS och "ingen egen merge" |
 
 ## Ett repo med en app

@@ -21,7 +21,7 @@ Fyll i tabellerna. Stryk rader som inte gäller. Lämna inga <...> kvar.
 | Systemarkitektur | `ARCHITECTURE.md` | Agenten skriver utkast, en person granskar per release |
 | Sårbarhetshantering, repots del | `docs/sarbarhetshantering.md` | Teamet skriver, granskas per release |
 | SBOM och beroendeskanning | <Universal Package `cra-<komponent>` i Artifacts-feedet `cra`, eller GitHub-releasen>, en version per tagg | CRA-pipelinen på tagg, CycloneDX |
-| Testrapporter | Samma paket | CRA-pipelinen på tagg, JUnit |
+| Testrapporter | Samma paket eller release | CRA-pipelinen på tagg, JUnit |
 | API-beskrivning | `<sökväg till kontraktet>` | Skrivs före koden |
 | Release notes med säkerhetsavsnitt | <var> | Per release, se `docs/release.md` |
 

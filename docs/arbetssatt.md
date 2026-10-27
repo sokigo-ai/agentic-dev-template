@@ -75,7 +75,7 @@ tagg                        CRA-pipelinen, egen och bara på tagg: SBOM, skannin
         │                   publiceras som paket i Artifacts-feedet eller på GitHub-releasen.
         │                   Repot är inte arkivet
         ▼
-produktägaren               får länken till taggen och paketet, samlar produktfamiljens dokumentation
+produktägaren               får länken till taggen och paketet eller releasen, samlar produktfamiljens dokumentation
         │
         ▼
 nattlig repokontroll        ser att docs/cra.md och ARCHITECTURE.md finns och är ifyllda

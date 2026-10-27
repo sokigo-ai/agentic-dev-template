@@ -9,7 +9,9 @@ rot-CLAUDE.md. Filen finns inte i Polaris-repot ännu. Roller och tider är FYLL
 
 - Dependabot öppnar PR:er varje måndag för images, compose och actions
   (`.github/dependabot.yml`). Varje PR bygger imagen i CI.
-- Beroendeskanning i CI på varje PR: FYLLS I, `grype` på den byggda imagen föreslås.
+- Aikido: Polaris är inte kopplat (2026-10-27). FYLLS I om det ska kopplas.
+- Beroendeskanning i CRA-pipelinen på tagg: `grype` på den byggda imagen. Testat i
+  Azure-kopian 2026-10-27, inte i Polaris-repot.
 - Rapporter utifrån kommer till FYLLS I. FYLLS I läser dem varje arbetsdag.
 - FYLLS I bevakar säkerhetsmeddelanden från LiteLLM och modellleverantörerna
   (`ARCHITECTURE.md` avsnitt 5).

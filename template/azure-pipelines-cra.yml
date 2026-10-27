@@ -8,12 +8,13 @@
 # "lacks permission". Registrera pipelinen i Azure DevOps med den här filen som
 # sökväg. Verktyg per stack och lärdomar: docs/anpassa-per-produkttyp.md.
 # Monorepo: tagga per komponent, "<komponent>-v*", och bygg imagen från rot med -f.
+# Ett repo med en app: tagga "v*" och byt prefixet i steget "Version from tag" till "v".
 # Installationsskript för verktyg behöver sudo. Skanningssteget stryks om Aikido
 # täcker repot.
 
 trigger:
   tags:
-    include: ["v*"]
+    include: ["<komponent>-v*"]
 
 pr: none
 

@@ -20,8 +20,8 @@ Börja med nivå 1. Gå vidare när nivån används varje vecka.
 
 | Nivå | Filer | Ger |
 |---|---|---|
-| 1 | `CLAUDE.md` på rot, `docs/friktionslogg.md`, PR-mall, `docs/cra.md`, `ARCHITECTURE.md` | Agenten vet reglerna. Teamet ser vad som skaver. Repot säger vilken produktfamilj det tillhör |
-| 2 | `docs/adr/`, komponent-`CLAUDE.md`, pipeline med SBOM och testrapport vid tagg | Beslut blir bindande. Samma kontroll i regel, PR och CI. CRA-underlaget kommer ur bygget |
+| 1 | `CLAUDE.md` på rot, `docs/friktionslogg.md`, PR-mall, `docs/cra.md`, `docs/sarbarhetshantering.md`, `ARCHITECTURE.md` | Agenten vet reglerna. Teamet ser vad som skaver. Repot säger vilken produktfamilj det tillhör |
+| 2 | `docs/adr/`, komponent-`CLAUDE.md`, `docs/release.md`, CRA-pipeline med SBOM och testrapport vid tagg | Beslut blir bindande. Samma kontroll i regel, PR och CI. CRA-underlaget kommer ur bygget |
 | 3 | `.claude/skills/`, `docs/prd/`, `docs/losningsforslag.md` | Återkommande uppgifter får recept. Krav läses före bygge |
 
 Ett befintligt repo med legacy stannar på nivå 1 första månaden.
@@ -60,6 +60,7 @@ det repot vet och pekar på resten (beslut 2026-10-26).
 | `docs/sarbarhetshantering.md` | Hur sårbarheter hanteras i det här repot | Teamet |
 | `docs/release.md` | Definition of done för en release. Kontrollerar att filerna är aktuella | Människan, per release |
 | `azure-pipelines-cra.yml` eller `.github/workflows/cra.yml` | SBOM, beroendeskanning och testrapport. Egen pipeline, körs bara på tagg | CI |
+| `dependabot.yml` med Azure-varianten | Valfritt. Aikido är standard, se `docs/anpassa-per-produkttyp.md` | Teamet |
 
 Riskbedömning, supportperiod, standarder, användarinformation och EU-försäkran ligger
 utanför repot. `docs/cra.md` pekar dit. Den nattliga repokontrollen ser att filerna finns,

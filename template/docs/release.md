@@ -18,4 +18,4 @@ PR:en som taggar.
 
 - [ ] CRA-pipelinen har publicerat SBOM, skanning och testrapport dit `docs/cra.md` säger
 - [ ] SBOM jämförd med förra releasen. Nya beroenden är motiverade
-- [ ] Produktägaren har fått länken till taggen och paketet för produktfamiljens tekniska dokumentation
+- [ ] Produktägaren har fått länken till taggen och paketet eller releasen för produktfamiljens tekniska dokumentation
