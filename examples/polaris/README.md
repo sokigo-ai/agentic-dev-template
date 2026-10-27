@@ -19,7 +19,7 @@ Sökvägarna speglar Polaris-repot.
 | `.github/dependabot.yml` | `template/.github/dependabot.yml` | Kommentaren i filen visar hur avgränsningar motiveras |
 | `root-README.md` | `template/README.md` | Polaris rot-README. Kom igång för människor |
 
-Tre filer är undantag från "kopierade oförändrade". De skrevs 2026-10-26 och 2026-10-27 för mallen,
+Fyra filer är undantag från "kopierade oförändrade". De skrevs 2026-10-26 och 2026-10-27 för mallen,
 ur `CLAUDE.md` och `dependabot.yml` ovan, och finns inte i Polaris-repot ännu. Rader
 med FYLLS I kräver läsning av Polaris-koden eller ett beslut.
 
@@ -28,6 +28,7 @@ med FYLLS I kräver läsning av Polaris-koden eller ett beslut.
 | `ARCHITECTURE.md` | `template/ARCHITECTURE.md` | Utkast skrivet ur koden 2026-10-27 med skillen `arkitektur-utkast`. Ursprungsblocket säger "Granskad: nej" |
 | `docs/cra.md` | `template/docs/cra.md` | Polaris ingår inte i omgång 1 av CRA, så produktfamiljen är öppen |
 | `docs/sarbarhetshantering.md` | `template/docs/sarbarhetshantering.md` | Avgränsningarna från `dependabot.yml` som regler för agenten |
+| `azure-pipelines-cra.yml` | `template/azure-pipelines-cra.yml` | Ifylld och körd på Polaris-kopian i Azure DevOps 2026-10-27, taggen `documents-v0.0.5-test`. Kopian är raderad |
 
 Filerna innehåller interna namn på servrar, kunder och ärenden. De är exempel, inte
 dokumentation av Polaris. Sanningen finns i Polaris-repot.
