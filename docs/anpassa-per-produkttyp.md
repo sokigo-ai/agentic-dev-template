@@ -104,8 +104,12 @@ Lärdomar från testet på Polaris i Azure DevOps 2026-10-27:
 - CRA-stegen låg först som en stage i CI-pipelinen. De flyttades 2026-10-27 till en
   egen pipeline som bara körs på tagg, för att CRA-underlaget bara är intressant vid
   release. Den registreras en gång per repo under Pipelines, New pipeline, Existing
-  Azure Pipelines YAML file, med `azure-pipelines-cra.yml` som sökväg. Körning på tagg
-  i den egna pipelinen är inte verifierad ännu.
+  Azure Pipelines YAML file, med `azure-pipelines-cra.yml` som sökväg. Verifierat
+  2026-10-27 med taggen `documents-v0.0.5-test`. CI-pipelinen körde inte på taggen.
+- Triggern i CRA-pipelinen ska bara ha `tags`. Med `branches: exclude: ["*"]` bredvid
+  startade ingen körning på taggen `documents-v0.0.4-test`, utan felmeddelande.
+- En manuell Run på en branch i CRA-pipelinen faller på publiceringen, för branchnamnet
+  är ingen semver-version. Det är väntat. Kör den bara via tagg.
 - Samma version kan inte publiceras två gånger. En omkörning av taggbygget faller på
   publiceringen. Tagga om med ny version i stället.
 

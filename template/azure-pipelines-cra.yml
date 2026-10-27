@@ -12,8 +12,6 @@
 # täcker repot.
 
 trigger:
-  branches:
-    exclude: ["*"]
   tags:
     include: ["v*"]
 
