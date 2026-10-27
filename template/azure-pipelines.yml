@@ -59,9 +59,12 @@ stages:
             workingDirectory: <komponent>
 
   # CRA-underlag per release (docs/cra.md). Körs bara på tagg. SBOM i CycloneDX,
-  # beroendeskanning och testrapport publiceras som pipeline-artefakt. Sätt retention
-  # på taggbyggen till permanent, eller kopiera till ett Artifacts-feed. Lagkravet är
-  # tio år. Verktyg per stack och lärdomar från testet: docs/anpassa-per-produkttyp.md.
+  # beroendeskanning och testrapport publiceras som Universal Package till ett Azure
+  # Artifacts-feed. Feeds gallras inte, så paketet överlever körningen (CRA art. 13.13,
+  # tio år). Skapa feedet en gång per projekt och ge "<projekt> Build Service (<org>)"
+  # rollen Contributor under Feed settings, Permissions. Utan det faller publiceringen
+  # med "lacks permission". Verktyg per stack och lärdomar från testet:
+  # docs/anpassa-per-produkttyp.md.
   # Monorepo: bygg imagen från rot med -f. Installationsskript för verktyg behöver sudo.
   # Skanningssteget stryks om Aikido täcker repot.
   - stage: release
@@ -86,9 +89,16 @@ stages:
           - script: cp sbom.cdx.json scan.json testrapport.xml $(Build.ArtifactStagingDirectory)/
             displayName: Collect
             workingDirectory: <komponent>
-          - task: PublishPipelineArtifact@1
-            displayName: Publish CRA artifacts
+          # Versionen är taggen utan prefixet "<komponent>-v". Måste vara semver.
+          - script: echo "##vso[task.setvariable variable=craVersion]${BUILD_SOURCEBRANCHNAME#<komponent>-v}"
+            displayName: Version from tag
+          - task: UniversalPackages@0
+            displayName: Publish CRA package
             inputs:
-              targetPath: $(Build.ArtifactStagingDirectory)
-              artifact: cra-$(Build.SourceBranchName)
-              publishLocation: pipeline
+              command: publish
+              publishDirectory: $(Build.ArtifactStagingDirectory)
+              vstsFeedPublish: <projekt>/cra
+              vstsFeedPackagePublish: cra-<komponent>
+              versionOption: custom
+              versionPublish: $(craVersion)
+              packagePublishDescription: SBOM, skanning och testrapport för $(Build.SourceBranchName)

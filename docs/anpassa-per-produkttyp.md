@@ -92,7 +92,10 @@ Lärdomar från testet på Polaris i Azure DevOps 2026-10-27:
 - Syft lade 3290 filposter bredvid 187 bibliotek i SBOM:en. Det är brus för CRA-syftet.
   Inställningen för att utelämna dem är inte testad.
 - Projektets retention gallrade taggbygget efter tre körningar. "Retain" per körning är
-  manuellt. En automatisk lösning behöver Build Service-rättigheter och är inte byggd.
+  manuellt. Därför publiceras filerna som Universal Package till ett Artifacts-feed i
+  stället för som pipeline-artefakt. Feeds gallras inte. Feedet skapas en gång per
+  projekt, och Build Service måste läggas till som Contributor på feedet. Det sker inte
+  per automatik, testat 2026-10-27.
 
 ## Azure DevOps i stället för GitHub
 
@@ -105,7 +108,7 @@ Ta bort den som inte används.
 | `.github/CODEOWNERS` | Ingen fil | Azure Repos har inget CODEOWNERS. Sätt en branch policy på `main` med "Automatically include reviewers" och sökvägsfilter för `CLAUDE.md`, `.claude/`, `docs/adr/` |
 | `.github/workflows/komponent.yml` | `azure-pipelines.yml` | Samma steg. Path-filter på `trigger` och `pr`. En pipeline per komponent i ett monorepo, eller en pipeline med stages |
 | `.github/dependabot.yml` | `.azuredevops/dependabot.yml` och `azure-pipelines-dependabot.yml` | Valfritt, Aikido är standard. Samma filformat. GitHub kör Dependabot själv. Azure DevOps kör den som schemalagd pipeline med Dependabot-tillägget från marknadsplatsen |
-| GitHub-release vid tagg | Pipeline-artefakt vid tagg | SBOM och testrapport. På Azure DevOps: sätt retention på taggbyggen till permanent, eller kopiera till ett Artifacts-feed |
+| GitHub-release vid tagg | Universal Package till Artifacts-feed vid tagg | SBOM och testrapport. Båda överlever körningen. Feedet skapas en gång per projekt |
 | "In i `main` via pull request" | Samma | Branch policy på `main` som kräver PR, godkännande och grön pipeline. Det ersätter CODEOWNERS och "ingen egen merge" |
 
 ## Ett repo med en app
