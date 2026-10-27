@@ -71,10 +71,11 @@ CRA-filerna följer releasen, inte PR:en.
 docs/release.md             checklistan före taggen: arkitektur, sårbarhetsfil, release notes
         │
         ▼
-tagg                        CI-jobbet release: SBOM, beroendeskanning, testrapport
-        │                   läggs bredvid artefakten. Repot är inte arkivet
+tagg                        CRA-pipelinen, egen och bara på tagg: SBOM, skanning, testrapport
+        │                   publiceras som paket i Artifacts-feedet eller på GitHub-releasen.
+        │                   Repot är inte arkivet
         ▼
-produktägaren               får länken till taggen, samlar produktfamiljens dokumentation
+produktägaren               får länken till taggen och paketet eller releasen, samlar produktfamiljens dokumentation
         │
         ▼
 nattlig repokontroll        ser att docs/cra.md och ARCHITECTURE.md finns och är ifyllda

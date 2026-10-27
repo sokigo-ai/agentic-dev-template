@@ -4,13 +4,13 @@
 #
 # Se examples/polaris/.github/workflows/documents.yml för en ifylld version med uv,
 # ruff, pytest, kontraktsdiff och docker build med push till GHCR på main.
+#
+# CRA-underlaget vid release ligger i cra.yml, som bara körs på tagg.
 name: <komponent>
 
 on:
   push:
     branches: [main]
-    # Monorepo: tagga per komponent, "<komponent>-v*". Path-filtren gäller inte taggar.
-    tags: ["v*"]
     paths:
       - "<komponent>/**"
       - ".github/workflows/<komponent>.yml"
@@ -52,33 +52,3 @@ jobs:
       - uses: actions/checkout@v7
       - name: Build
         run: <byggkommando>
-
-  # CRA-underlag per release (docs/cra.md). Körs bara på tagg. SBOM i CycloneDX,
-  # beroendeskanning och testrapport läggs på GitHub-releasen, för att workflow-artefakter
-  # gallras efter 90 dagar och lagkravet är tio år. Releasen skapas om den saknas.
-  # Verktyg per stack och lärdomar från testet: docs/anpassa-per-produkttyp.md.
-  # Monorepo: bygg imagen från rot med -f. Installationsskript för verktyg behöver sudo.
-  # Skanningssteget stryks om Aikido täcker repot.
-  release:
-    name: sbom + testrapport
-    if: startsWith(github.ref, 'refs/tags/')
-    needs: [test, build]
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    env:
-      GH_TOKEN: ${{ github.token }}
-    steps:
-      - uses: actions/checkout@v7
-      - name: Install
-        run: <installkommando>
-      - name: SBOM
-        run: <sbomkommando, skriver sbom.cdx.json>
-      - name: Dependency scan
-        run: <skanningskommando, läser sbom.cdx.json, skriver scan.json>
-      - name: Test report
-        run: <testkommando med rapport, skriver testrapport.xml>
-      - name: Attach to release
-        run: |
-          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --generate-notes
-          gh release upload "$GITHUB_REF_NAME" sbom.cdx.json scan.json testrapport.xml --clobber

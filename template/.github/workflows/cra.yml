@@ -1,0 +1,42 @@
+# CRA-underlag per release (docs/cra.md). Egen workflow som bara körs på tagg, så att
+# CI på PR och main är orörd. SBOM i CycloneDX, beroendeskanning och testrapport läggs
+# på GitHub-releasen, för att workflow-artefakter gallras efter 90 dagar och lagkravet
+# är tio år. Releasen skapas om den saknas.
+# Verktyg per stack och lärdomar: docs/anpassa-per-produkttyp.md.
+# Monorepo: tagga per komponent, "<komponent>-v*", och bygg imagen från rot med -f.
+# Ett repo med en app: tagga "v*".
+# Installationsskript för verktyg behöver sudo. Skanningssteget stryks om Aikido
+# täcker repot.
+name: cra
+
+on:
+  push:
+    tags: ["<komponent>-v*"]
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    working-directory: <komponent>
+
+jobs:
+  release:
+    name: sbom + testrapport
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install
+        run: <installkommando>
+      - name: SBOM
+        run: <sbomkommando, skriver sbom.cdx.json>
+      - name: Dependency scan
+        run: <skanningskommando, läser sbom.cdx.json, skriver scan.json>
+      - name: Test report
+        run: <testkommando med rapport, skriver testrapport.xml>
+      - name: Attach to release
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" sbom.cdx.json scan.json testrapport.xml --clobber

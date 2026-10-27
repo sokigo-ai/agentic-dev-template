@@ -6,13 +6,12 @@
 #
 # Sätt en branch policy på main som kräver PR, godkännande och grön pipeline.
 # Det ersätter GitHubs CODEOWNERS och "ingen egen merge".
+#
+# CRA-underlaget vid release ligger i azure-pipelines-cra.yml, som bara körs på tagg.
 
 trigger:
   branches:
     include: [main]
-  # Monorepo: tagga per komponent, "<komponent>-v*". Path-filtren gäller inte taggar.
-  tags:
-    include: ["v*"]
   paths:
     include:
       - <komponent>/*
@@ -57,38 +56,3 @@ stages:
           - script: <byggkommando>
             displayName: Build
             workingDirectory: <komponent>
-
-  # CRA-underlag per release (docs/cra.md). Körs bara på tagg. SBOM i CycloneDX,
-  # beroendeskanning och testrapport publiceras som pipeline-artefakt. Sätt retention
-  # på taggbyggen till permanent, eller kopiera till ett Artifacts-feed. Lagkravet är
-  # tio år. Verktyg per stack och lärdomar från testet: docs/anpassa-per-produkttyp.md.
-  # Monorepo: bygg imagen från rot med -f. Installationsskript för verktyg behöver sudo.
-  # Skanningssteget stryks om Aikido täcker repot.
-  - stage: release
-    displayName: sbom + testrapport
-    dependsOn: build
-    condition: and(succeeded(), startsWith(variables['Build.SourceBranch'], 'refs/tags/'))
-    jobs:
-      - job: release
-        steps:
-          - script: <installkommando>
-            displayName: Install
-            workingDirectory: <komponent>
-          - script: <sbomkommando, skriver sbom.cdx.json>
-            displayName: SBOM
-            workingDirectory: <komponent>
-          - script: <skanningskommando, läser sbom.cdx.json, skriver scan.json>
-            displayName: Dependency scan
-            workingDirectory: <komponent>
-          - script: <testkommando med rapport, skriver testrapport.xml>
-            displayName: Test report
-            workingDirectory: <komponent>
-          - script: cp sbom.cdx.json scan.json testrapport.xml $(Build.ArtifactStagingDirectory)/
-            displayName: Collect
-            workingDirectory: <komponent>
-          - task: PublishPipelineArtifact@1
-            displayName: Publish CRA artifacts
-            inputs:
-              targetPath: $(Build.ArtifactStagingDirectory)
-              artifact: cra-$(Build.SourceBranchName)
-              publishLocation: pipeline

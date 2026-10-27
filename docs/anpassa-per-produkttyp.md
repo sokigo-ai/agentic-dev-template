@@ -68,7 +68,9 @@ Närmast Polaris. Mallen fungerar som den är.
 
 ## SBOM och skanning per stack
 
-Pipelinens jobb `release` har platshållare. Byt mot stackens verktyg. Alla skriver CycloneDX.
+CRA-pipelinen (`azure-pipelines-cra.yml` eller `.github/workflows/cra.yml`) är en egen
+pipeline som bara körs på tagg. CI på PR och main är orörd. Stegen har platshållare.
+Byt mot stackens verktyg. Alla skriver CycloneDX.
 
 | Stack | SBOM | Skanning |
 |---|---|---|
@@ -81,7 +83,7 @@ Ett repo som bygger en image: ta imagen, inte källkoden. Det är den som levere
 Testrapporten är pipelinens eget testresultat i JUnit-format.
 
 Aikido är standard för sårbarhetsskanning hos Sokigo. Är repot kopplat dit, stryk
-skanningssteget i taggbygget. Dependabot är valfritt och öppnar PR:er med bumpen. Den
+skanningssteget i CRA-pipelinen. Dependabot är valfritt och öppnar PR:er med bumpen. Den
 passar repon utanför Aikido, eller repon där rapporterna inte leder till bumpar.
 
 Lärdomar från testet på Polaris i Azure DevOps 2026-10-27:
@@ -92,7 +94,24 @@ Lärdomar från testet på Polaris i Azure DevOps 2026-10-27:
 - Syft lade 3290 filposter bredvid 187 bibliotek i SBOM:en. Det är brus för CRA-syftet.
   Inställningen för att utelämna dem är inte testad.
 - Projektets retention gallrade taggbygget efter tre körningar. "Retain" per körning är
-  manuellt. En automatisk lösning behöver Build Service-rättigheter och är inte byggd.
+  manuellt. Därför publiceras filerna som Universal Package till ett Artifacts-feed i
+  stället för som pipeline-artefakt. Feeds gallras inte. Feedet skapas en gång per
+  projekt, och Build Service måste läggas till som Contributor på feedet. Det sker inte
+  per automatik när feedet skapas via API, testat 2026-10-27. Felet lyder "lacks
+  permission to complete this action. You need to have 'Reader'".
+- Paketversionen måste vara semver. Taggen `documents-v0.0.3-test` klipps till
+  `0.0.3-test` i ett steg före publiceringen. Prefixet är komponentens namn plus `-v`.
+- CRA-stegen låg först som en stage i CI-pipelinen. De flyttades 2026-10-27 till en
+  egen pipeline som bara körs på tagg, för att CRA-underlaget bara är intressant vid
+  release. Den registreras en gång per repo under Pipelines, New pipeline, Existing
+  Azure Pipelines YAML file, med `azure-pipelines-cra.yml` som sökväg. Verifierat
+  2026-10-27 med taggen `documents-v0.0.5-test`. CI-pipelinen körde inte på taggen.
+- Triggern i CRA-pipelinen ska bara ha `tags`. Med `branches: exclude: ["*"]` bredvid
+  startade ingen körning på taggen `documents-v0.0.4-test`, utan felmeddelande.
+- En manuell Run på en branch i CRA-pipelinen faller på publiceringen, för branchnamnet
+  är ingen semver-version. Det är väntat. Kör den bara via tagg.
+- Samma version kan inte publiceras två gånger. En omkörning av taggkörningen faller på
+  publiceringen. Tagga om med ny version i stället.
 
 ## Azure DevOps i stället för GitHub
 
@@ -104,8 +123,8 @@ Ta bort den som inte används.
 | `.github/pull_request_template.md` | `.azuredevops/pull_request_template.md` | Samma innehåll. Azure Repos läser filen automatiskt som standardmall |
 | `.github/CODEOWNERS` | Ingen fil | Azure Repos har inget CODEOWNERS. Sätt en branch policy på `main` med "Automatically include reviewers" och sökvägsfilter för `CLAUDE.md`, `.claude/`, `docs/adr/` |
 | `.github/workflows/komponent.yml` | `azure-pipelines.yml` | Samma steg. Path-filter på `trigger` och `pr`. En pipeline per komponent i ett monorepo, eller en pipeline med stages |
-| `.github/dependabot.yml` | `.azuredevops/dependabot.yml` och `azure-pipelines-dependabot.yml` | Valfritt, Aikido är standard. Samma filformat. GitHub kör Dependabot själv. Azure DevOps kör den som schemalagd pipeline med Dependabot-tillägget från marknadsplatsen |
-| GitHub-release vid tagg | Pipeline-artefakt vid tagg | SBOM och testrapport. På Azure DevOps: sätt retention på taggbyggen till permanent, eller kopiera till ett Artifacts-feed |
+| `.github/dependabot.yml` | `.azuredevops/dependabot.yml` och `azure-pipelines-dependabot.yml` | Valfritt, Aikido är standard. Samma filformat. GitHub kör Dependabot själv. Azure DevOps kör den som schemalagd pipeline med Dependabot-tillägget från marknadsplatsen. Azure-varianten är inte testad |
+| `.github/workflows/cra.yml`, GitHub-release vid tagg | `azure-pipelines-cra.yml`, Universal Package till Artifacts-feed vid tagg | Egen pipeline, körs bara på tagg. SBOM och testrapport. Båda överlever körningen. Feedet skapas en gång per projekt. Azure: registrera pipelinen en gång med filen som sökväg. GitHub-varianten är inte testad |
 | "In i `main` via pull request" | Samma | Branch policy på `main` som kräver PR, godkännande och grön pipeline. Det ersätter CODEOWNERS och "ingen egen merge" |
 
 ## Ett repo med en app

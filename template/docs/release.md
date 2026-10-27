@@ -16,6 +16,6 @@ PR:en som taggar.
 
 ## Efter taggen
 
-- [ ] CI har publicerat SBOM och testrapport till <artefaktlager>
+- [ ] CRA-pipelinen har publicerat SBOM, skanning och testrapport dit `docs/cra.md` säger
 - [ ] SBOM jämförd med förra releasen. Nya beroenden är motiverade
-- [ ] Produktägaren har fått länken till taggen för produktfamiljens tekniska dokumentation
+- [ ] Produktägaren har fått länken till taggen och paketet eller releasen för produktfamiljens tekniska dokumentation

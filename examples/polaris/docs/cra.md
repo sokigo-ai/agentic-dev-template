@@ -18,8 +18,8 @@ ingår inte i omgång 1 av CRA-arbetet, så produktfamilj och länkar är FYLLS 
 |---|---|---|
 | Systemarkitektur | `ARCHITECTURE.md` | Agenten skriver utkast, en person granskar per release |
 | Sårbarhetshantering, repots del | `docs/sarbarhetshantering.md` | Teamet skriver, granskas per release |
-| SBOM | GitHub-releasen per tagg, en per tjänst | CI-jobbet `release`, `syft` på imagen, CycloneDX |
-| Testrapporter | GitHub-releasen per tagg | CI-jobbet `release`, pytest JUnit |
+| SBOM och beroendeskanning | GitHub-releasen per tagg, en per tjänst | CRA-pipelinen på tagg, `syft` på imagen, CycloneDX |
+| Testrapporter | GitHub-releasen per tagg | CRA-pipelinen på tagg, pytest JUnit |
 | API-beskrivning | `services/<tjänst>/openapi.yaml` | Skrivs före koden (rot-`CLAUDE.md`) |
 | Release notes med säkerhetsavsnitt | GitHub-releasen | Per release, se `docs/release.md` |
 

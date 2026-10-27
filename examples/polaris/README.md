@@ -19,7 +19,7 @@ Sökvägarna speglar Polaris-repot.
 | `.github/dependabot.yml` | `template/.github/dependabot.yml` | Kommentaren i filen visar hur avgränsningar motiveras |
 | `root-README.md` | `template/README.md` | Polaris rot-README. Kom igång för människor |
 
-Tre filer är undantag från "kopierade oförändrade". De skrevs 2026-10-26 för mallen,
+Tre filer är undantag från "kopierade oförändrade". De skrevs 2026-10-26 och 2026-10-27 för mallen,
 ur `CLAUDE.md` och `dependabot.yml` ovan, och finns inte i Polaris-repot ännu. Rader
 med FYLLS I kräver läsning av Polaris-koden eller ett beslut.
 
