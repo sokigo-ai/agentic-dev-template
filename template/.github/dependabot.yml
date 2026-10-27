@@ -1,6 +1,9 @@
-# Öppnar PR:er för beroendeuppdateringar varje vecka. Byt ecosystem och directory till
-# repots. Se examples/polaris/.github/dependabot.yml för hur avgränsningar motiveras.
-# Azure DevOps: motsvarigheten är Advanced Security for Azure DevOps eller Renovate.
+# Valfritt. Aikido är standard hos Sokigo och rapporterar sårbarheter. Dependabot öppnar
+# dessutom PR:er med bumpen. Använd den för repon utanför Aikido, eller när rapporterna
+# inte leder till bumpar. Annars ta bort filen.
+# Byt ecosystem och directory till repots. Se examples/polaris/.github/dependabot.yml
+# för hur avgränsningar motiveras.
+# Azure DevOps: samma fil ligger i .azuredevops/ och körs av azure-pipelines-dependabot.yml.
 version: 2
 updates:
   - package-ecosystem: <pip | npm | nuget | docker>

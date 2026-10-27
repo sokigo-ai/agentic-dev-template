@@ -61,7 +61,9 @@ stages:
   # CRA-underlag per release (docs/cra.md). Körs bara på tagg. SBOM i CycloneDX,
   # beroendeskanning och testrapport publiceras som pipeline-artefakt. Sätt retention
   # på taggbyggen till permanent, eller kopiera till ett Artifacts-feed. Lagkravet är
-  # tio år. Verktyg per stack: docs/anpassa-per-produkttyp.md.
+  # tio år. Verktyg per stack och lärdomar från testet: docs/anpassa-per-produkttyp.md.
+  # Monorepo: bygg imagen från rot med -f. Installationsskript för verktyg behöver sudo.
+  # Skanningssteget stryks om Aikido täcker repot.
   - stage: release
     displayName: sbom + testrapport
     dependsOn: build

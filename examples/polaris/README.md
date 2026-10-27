@@ -25,7 +25,7 @@ med FYLLS I kräver läsning av Polaris-koden eller ett beslut.
 
 | Fil här | Motsvarar i mallen | Kommentar |
 |---|---|---|
-| `ARCHITECTURE.md` | `template/ARCHITECTURE.md` | Utkast med ursprungsblock som säger "Granskad: nej" |
+| `ARCHITECTURE.md` | `template/ARCHITECTURE.md` | Utkast skrivet ur koden 2026-10-27 med skillen `arkitektur-utkast`. Ursprungsblocket säger "Granskad: nej" |
 | `docs/cra.md` | `template/docs/cra.md` | Polaris ingår inte i omgång 1 av CRA, så produktfamiljen är öppen |
 | `docs/sarbarhetshantering.md` | `template/docs/sarbarhetshantering.md` | Avgränsningarna från `dependabot.yml` som regler för agenten |
 

@@ -1,0 +1,18 @@
+# Valfritt. Aikido är standard hos Sokigo och rapporterar sårbarheter. Dependabot öppnar
+# dessutom PR:er med bumpen. Använd den för repon utanför Aikido, eller när rapporterna
+# inte leder till bumpar. Annars ta bort filen och azure-pipelines-dependabot.yml.
+# Samma filformat som GitHubs dependabot.yml. Azure DevOps läser den genom Dependabot-
+# tillägget från marknadsplatsen, kört av azure-pipelines-dependabot.yml. Byt ecosystem
+# och directory till repots. Se examples/polaris/.github/dependabot.yml för hur
+# avgränsningar motiveras.
+version: 2
+updates:
+  - package-ecosystem: <pip | npm | nuget | docker>
+    directory: /<komponent>
+    schedule:
+      interval: weekly
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+    commit-message:
+      prefix: "Bump"

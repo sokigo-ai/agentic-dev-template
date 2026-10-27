@@ -56,7 +56,9 @@ jobs:
   # CRA-underlag per release (docs/cra.md). Körs bara på tagg. SBOM i CycloneDX,
   # beroendeskanning och testrapport läggs på GitHub-releasen, för att workflow-artefakter
   # gallras efter 90 dagar och lagkravet är tio år. Releasen skapas om den saknas.
-  # Verktyg per stack: docs/anpassa-per-produkttyp.md.
+  # Verktyg per stack och lärdomar från testet: docs/anpassa-per-produkttyp.md.
+  # Monorepo: bygg imagen från rot med -f. Installationsskript för verktyg behöver sudo.
+  # Skanningssteget stryks om Aikido täcker repot.
   release:
     name: sbom + testrapport
     if: startsWith(github.ref, 'refs/tags/')
