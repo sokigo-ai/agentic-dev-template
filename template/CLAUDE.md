@@ -69,6 +69,8 @@ Vi är flera som arbetar i repot. `main` ska alltid gå att bygga och deploya.
   innan PR:en öppnas. Ingen egen merge utan granskning.
 - CI kör samma kontroller på varje PR. Röd CI = inte redo för granskning.
 - Pusha branchen tidigt och ofta.
+- Granska en PR i en ny session med ren kontext, aldrig i sessionen som skrev koden.
+  Rösta aldrig i en PR. Posta trådsvar bara efter att en person godkänt utkastet.
 - Committa aldrig `.env`, nycklar eller <lokal testdata>.
 - Uppstår ett tvärgående beslut under arbetet: föreslå en ADR i samma branch.
 
