@@ -66,8 +66,9 @@ Följ skillen `.claude/skills/<namn>`. Avvikelser för just den här komponenten
 <!--
 Valfritt. Behåll bara om komponenten har ett mätbart kvalitetsmått (träffsäkerhet,
 svarstid, körtid, bundle-storlek). Annars stryk avsnittet och motsvarande rad i PR-mallen.
-Ett avsnitt per mätning: datum, vad som mättes, siffror, slutsats. Flytta till en
-egen fil när avsnitten passerar ungefär 300 rader.
+Ett avsnitt per mätning: datum, vad som mättes, siffror, slutsats. Märk varje siffra
+som uppmätt eller uppskattad. En uppskattning utan märkning läses som ett mätvärde.
+Flytta till en egen fil när avsnitten passerar ungefär 300 rader.
 -->
 
 ### <Vad> (<ÅÅÅÅ-MM-DD>)

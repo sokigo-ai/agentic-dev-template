@@ -18,6 +18,7 @@ för målbilden och `docs/prd/` för respektive komponent.
 | `docs/` | lösningsförslag, ADR:er, PRD:er, friktionslogg, CRA-filer (`cra.md`, `sarbarhetshantering.md`, `release.md`) |
 | `<komponent>/` | <vad> |
 | `.claude/skills/` | recept för återkommande uppgifter |
+| `.claude/hooks/` | valfritt. Vakter som stoppar verktygsanrop. Ta bort mappen och `.claude/settings.json` om de inte används |
 | `.github/` | CI per komponent, CRA-pipeline på tagg, PR-mall, CODEOWNERS, Dependabot (valfritt) |
 | `.azuredevops/`, `azure-pipelines*.yml` | Samma för Azure DevOps. Ta bort den variant som inte används |
 

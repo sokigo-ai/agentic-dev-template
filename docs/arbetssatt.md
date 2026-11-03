@@ -35,10 +35,15 @@ arbetet                     kontrakt först, test sedan, kod sist
         ├── nytt tvärgående beslut?  → ny ADR i samma branch
         ├── nytt mönster?            → komponentens CLAUDE.md
         ├── besvarad öppen fråga?    → stryk över i PRD:n, skriv svar och datum
-        └── något skavde?            → docs/friktionslogg.md
+        ├── något skavde?            → docs/friktionslogg.md
+        └── tredje gången samma sak? → en regel i CLAUDE.md eller en hook, inte en ny post
         │
         ▼
 PR med mall                 kryssrutorna speglar reglerna ovan
+        │
+        ▼
+granskning                  i en ny session med ren kontext. Agenten röstar aldrig,
+                            trådsvar postas bara efter godkännande
         │
         ▼
 CI                          kör samma kontroller som CLAUDE.md kräver
@@ -119,3 +124,6 @@ vad som krävs, PR:en frågar om det, CI verifierar det.
 - Komponentens `CLAUDE.md` växer med mätserier. Flytta dem till en egen fil vid behov.
 - En skill som beskriver något som inte gjorts leder agenten fel. Därför regeln om "minst en gång".
 - Friktionsloggen är värdelös om den inte läses. Bestäm vem som läser den och när.
+- En worklog eller friktionslogg är inte regler. Agenten läser den som historik. Det som
+  ska gälla flyttas till `CLAUDE.md` med motivering. DSR fick problem av motsatsen,
+  se `kartlaggning-gaida.md`.

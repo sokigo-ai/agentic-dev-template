@@ -1,0 +1,41 @@
+# CRA-underlag per release. Egen pipeline som bara körs på tagg, så att CI på PR och
+# main är orörd. Se docs/cra.md för vad artefakterna är till.
+trigger:
+  tags:
+    include: ["documents-v*"]
+pr: none
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - script: |
+      curl -sSfL https://raw.githubusercontent.com/anchore/syft/main/install.sh | sudo sh -s -- -b /usr/local/bin
+      curl -sSfL https://raw.githubusercontent.com/anchore/grype/main/install.sh | sudo sh -s -- -b /usr/local/bin
+      pip install uv
+    displayName: Install tools
+  - script: docker build -f services/documents/Dockerfile -t documents:test .
+    displayName: Build image
+  - script: |
+      syft documents:test -o cyclonedx-json > $(Build.ArtifactStagingDirectory)/sbom.cdx.json
+      grype sbom:$(Build.ArtifactStagingDirectory)/sbom.cdx.json -o json > $(Build.ArtifactStagingDirectory)/scan.json
+    displayName: SBOM and scan
+  - script: |
+      uv sync
+      uv run pytest --junitxml=$(Build.ArtifactStagingDirectory)/testrapport.xml
+    workingDirectory: services/documents
+    displayName: Test report
+  # Versionen är taggen utan prefixet "documents-v". Feedet gallras inte, så
+  # paketet finns kvar oberoende av körningen (CRA art. 13.13, tio år).
+  - script: echo "##vso[task.setvariable variable=craVersion]${BUILD_SOURCEBRANCHNAME#documents-v}"
+    displayName: Version from tag
+  - task: UniversalPackages@0
+    displayName: Publish CRA package
+    inputs:
+      command: publish
+      publishDirectory: $(Build.ArtifactStagingDirectory)
+      vstsFeedPublish: Kunddokumentation-RAG/cra
+      vstsFeedPackagePublish: cra-documents
+      versionOption: custom
+      versionPublish: $(craVersion)
+      packagePublishDescription: SBOM, skanning och testrapport för $(Build.SourceBranchName)
